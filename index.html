@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Limit | 営業・採用のプロフェッショナル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080C10;
+  --bg2: #0D1117;
+  --accent: #00FFD1;
+  --accent2: #7B61FF;
+  --accent3: #FF6B6B;
+  --text: #F0F4F8;
+  --text-muted: #8892A0;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --glow: 0 0 40px rgba(0,255,209,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 62.5%; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* カスタムカーソル */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(0,255,209,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.15s ease;
+}
+
+/* ノイズオーバーレイ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.4;
+}
+
+/* ヘッダー */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 2rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(8,12,16,0.7);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.header__logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  text-decoration: none;
+}
+.header__logo span { color: var(--accent); }
+
+.header__nav { display: flex; gap: 3.5rem; align-items: center; }
+
+.header__link {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  transition: color 0.3s;
+  position: relative;
+}
+.header__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.header__link:hover { color: var(--text); }
+.header__link:hover::after { width: 100%; }
+
+.header__cta {
+  font-size: 1.3rem;
+  padding: 1rem 2.4rem;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 2px;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: all 0.3s;
+}
+.header__cta:hover {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(0,255,209,0.4);
+}
+
+/* ハンバーガー */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--text);
+  transition: all 0.3s;
+}
+
+/* FVセクション */
+.fv {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 5%;
+}
+
+.fv__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,209,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,209,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.fv__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.fv__orb--1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,255,209,0.12) 0%, transparent 70%);
+  top: -100px; right: -100px;
+}
+.fv__orb--2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(123,97,255,0.1) 0%, transparent 70%);
+  bottom: 0; left: 10%;
+}
+
+.fv__content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.fv__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 1.4rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  font-size: 1.2rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.fv__badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s infinite;
+}
+
+.fv__ttl {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(5rem, 8vw, 10rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+.fv__ttl .line { display: block; }
+.fv__ttl .accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.fv__sub {
+  font-size: clamp(1.5rem, 2vw, 1.8rem);
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 4rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.fv__btns {
+  display: flex;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem 3.2rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(0,255,209,0.5);
+  transform: translateY(-2px);
+}
+.btn-primary:hover::after { opacity: 1; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem 3.2rem;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fv__scroll {
+  position: absolute;
+  bottom: 4rem;
+  left: 5%;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  opacity: 0;
+  animation: fadeUp 0.8s 1.2s forwards;
+}
+.fv__scroll::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--text-muted);
+}
+
+/* 数字セクション */
+.stats {
+  padding: 8rem 5%;
+  background: var(--bg2);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.stats__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4rem;
+}
+
+.stat__item {
+  text-align: center;
+  padding: 3rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  transition: all 0.4s;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.stat__item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stat__item:hover {
+  border-color: rgba(0,255,209,0.3);
+  box-shadow: var(--glow);
+}
+
+.stat__num {
+  font-family: 'Syne', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+
+.stat__label {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* セクション共通 */
+.section {
+  padding: 12rem 5%;
+  position: relative;
+  overflow: hidden;
+}
+
+.section__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section__header {
+  margin-bottom: 6rem;
+}
+
+.section__label {
+  font-size: 1.2rem;
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section__label::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--accent);
+}
+
+.section__ttl {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3.5rem, 5vw, 6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* コンセプト */
+.concept { background: var(--bg); }
+
+.concept__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+}
+
+.concept__visual {
+  position: relative;
+  height: 400px;
+}
+
+.concept__box {
+  position: absolute;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  padding: 2.5rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s;
+}
+.concept__box:hover {
+  border-color: rgba(0,255,209,0.3);
+  box-shadow: var(--glow);
+}
+.concept__box--1 { top: 0; left: 0; width: 70%; }
+.concept__box--2 { bottom: 0; right: 0; width: 70%; }
+.concept__box--3 {
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(0,255,209,0.1), rgba(123,97,255,0.1));
+  border-color: rgba(0,255,209,0.3);
+}
+
+.concept__box-label {
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.8rem;
+}
+.concept__box-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.concept__text p {
+  font-size: 1.6rem;
+  line-height: 2;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+.concept__text p strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* サービス */
+.services { background: var(--bg2); }
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.service__card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  padding: 4rem;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.service__card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.service__card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transform: scaleX(0);
+  transition: transform 0.4s;
+  transform-origin: left;
+}
+.service__card:hover::before { transform: scaleX(1); }
+.service__card:hover {
+  border-color: rgba(0,255,209,0.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), var(--glow);
+  transform: translateY(-6px);
+}
+
+.service__card-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.04);
+  position: absolute;
+  top: 1rem; right: 2rem;
+  line-height: 1;
+}
+
+.service__card-icon {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, rgba(0,255,209,0.15), rgba(123,97,255,0.15));
+  border: 1px solid rgba(0,255,209,0.2);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  font-size: 2rem;
+}
+
+.service__card-ttl {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.service__card-detail {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+
+.service__card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.tag {
+  font-size: 1.1rem;
+  padding: 0.4rem 1.2rem;
+  background: rgba(0,255,209,0.06);
+  border: 1px solid rgba(0,255,209,0.15);
+  color: var(--accent);
+  border-radius: 100px;
+  letter-spacing: 0.05em;
+}
+
+.service__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 3rem;
+  font-size: 1.3rem;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: gap 0.3s;
+}
+.service__card-link:hover { gap: 1.4rem; }
+
+/* なぜNOLIMITか */
+.why {
+  background: var(--bg);
+  padding: 12rem 5%;
+}
+
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 6rem;
+}
+
+.why__item {
+  padding: 3.5rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s;
+}
+.why__item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.why__item:hover {
+  border-color: rgba(0,255,209,0.2);
+  box-shadow: var(--glow);
+}
+
+.why__item-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  margin-bottom: 1.5rem;
+}
+
+.why__item-ttl {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  line-height: 1.5;
+}
+
+.why__item-detail {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* リクルート */
+.recruit {
+  background: var(--bg2);
+  padding: 12rem 5%;
+}
+
+.recruit__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+}
+
+.recruit__content {}
+
+.recruit__detail {
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  line-height: 2;
+  margin-bottom: 4rem;
+}
+
+.recruit__positions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.position__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 2.5rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s;
+}
+.position__item:hover {
+  border-color: rgba(0,255,209,0.3);
+  box-shadow: var(--glow);
+  transform: translateX(6px);
+}
+
+.position__name { font-size: 1.5rem; font-weight: 500; }
+.position__type {
+  font-size: 1.1rem;
+  color: var(--accent);
+  padding: 0.3rem 1rem;
+  border: 1px solid rgba(0,255,209,0.3);
+  border-radius: 100px;
+}
+
+.recruit__visual {
+  position: relative;
+}
+
+.recruit__card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 3rem;
+  backdrop-filter: blur(10px);
+}
+
+.recruit__card-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.recruit__avatar {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.recruit__card-name { font-size: 1.5rem; font-weight: 600; }
+.recruit__card-role { font-size: 1.2rem; color: var(--text-muted); }
+
+.recruit__card-quote {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* ニュース */
+.news {
+  background: var(--bg);
+  padding: 12rem 5%;
+}
+
+.news__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.news__item {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.news__link {
+  display: grid;
+  grid-template-columns: 140px 120px 1fr auto;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem 0;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s;
+}
+.news__link:hover { padding-left: 1.5rem; }
+.news__link:hover .news__title { color: var(--accent); }
+
+.news__date { font-size: 1.3rem; color: var(--text-muted); font-family: 'Syne', sans-serif; }
+
+.news__cate {
+  font-size: 1.1rem;
+  padding: 0.3rem 1.2rem;
+  background: rgba(0,255,209,0.06);
+  border: 1px solid rgba(0,255,209,0.15);
+  color: var(--accent);
+  border-radius: 100px;
+  text-align: center;
+}
+
+.news__title { font-size: 1.5rem; font-weight: 400; transition: color 0.3s; }
+.news__arrow { color: var(--text-muted); font-size: 1.4rem; transition: transform 0.3s; }
+.news__link:hover .news__arrow { transform: translateX(6px); color: var(--accent); }
+
+/* CTAバナー */
+.cta-banner {
+  padding: 10rem 5%;
+  background: var(--bg2);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(0,255,209,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-banner__label {
+  font-size: 1.2rem;
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  margin-bottom: 2rem;
+}
+
+.cta-banner__ttl {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 800;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.cta-banner__detail {
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  margin-bottom: 4rem;
+  line-height: 1.8;
+}
+
+/* フッター */
+.footer {
+  background: #04060A;
+  padding: 6rem 5% 3rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 5rem;
+  margin-bottom: 5rem;
+}
+
+.footer__brand {}
+.footer__logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+.footer__logo span { color: var(--accent); }
+
+.footer__desc {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.footer__col-ttl {
+  font-size: 1.2rem;
+  color: var(--text);
+  letter-spacing: 0.15em;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.footer__link {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer__link:hover { color: var(--accent); }
+
+.footer__bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 3rem;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__copy { font-size: 1.2rem; color: var(--text-muted); }
+
+/* アニメーション */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--accent); }
+  50% { box-shadow: 0 0 16px var(--accent), 0 0 24px rgba(0,255,209,0.3); }
+}
+
+/* スクロールアニメーション */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* レスポンシブ */
+@media (max-width: 1024px) {
+  .stats__inner { grid-template-columns: repeat(2, 1fr); }
+  .concept__grid { grid-template-columns: 1fr; gap: 5rem; }
+  .recruit__inner { grid-template-columns: 1fr; gap: 5rem; }
+  .footer__inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .why__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  html { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+  body { cursor: auto; }
+  .header__nav { display: none; }
+  .hamburger { display: flex; }
+  .fv__ttl { font-size: 4.5rem; }
+  .services__grid { grid-template-columns: 1fr; }
+  .stats__inner { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .why__grid { grid-template-columns: 1fr; }
+  .news__link { grid-template-columns: 1fr; gap: 0.8rem; padding: 2rem 0; }
+  .news__arrow { display: none; }
+  .footer__inner { grid-template-columns: 1fr; gap: 3rem; }
+  .footer__bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .concept__visual { height: 300px; }
+}
+
+/* モバイルメニュー */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(8,12,16,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu__link {
+  font-family: 'Syne', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.mobile-menu__link:hover { color: var(--accent); }
+.mobile-menu__close {
+  position: absolute;
+  top: 2rem; right: 5%;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- カーソル -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- モバイルメニュー -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu__close" id="menuClose">✕</button>
+  <a href="#concept" class="mobile-menu__link" onclick="closeMobileMenu()">Concept</a>
+  <a href="#service" class="mobile-menu__link" onclick="closeMobileMenu()">Service</a>
+  <a href="#recruit" class="mobile-menu__link" onclick="closeMobileMenu()">Recruit</a>
+  <a href="#company" class="mobile-menu__link" onclick="closeMobileMenu()">Company</a>
+  <a href="#news" class="mobile-menu__link" onclick="closeMobileMenu()">News</a>
+  <a href="#contact" class="mobile-menu__link" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- ヘッダー -->
+<header class="header">
+  <a href="#" class="header__logo">No<span>Limit</span></a>
+  <nav class="header__nav">
+    <a href="#concept" class="header__link">Concept</a>
+    <a href="#service" class="header__link">Service</a>
+    <a href="#recruit" class="header__link">Recruit</a>
+    <a href="#company" class="header__link">Company</a>
+    <a href="#news" class="header__link">News</a>
+    <a href="#contact" class="header__cta">Contact →</a>
+  </nav>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- FV -->
+<section class="fv" id="fv">
+  <div class="fv__grid"></div>
+  <div class="fv__orb fv__orb--1"></div>
+  <div class="fv__orb fv__orb--2"></div>
+
+  <div class="fv__content">
+    <div class="fv__badge">営業・採用のプロフェッショナル集団</div>
+    <h1 class="fv__ttl">
+      <span class="line">Your Success,</span>
+      <span class="line accent">No Limits.</span>
+    </h1>
+    <p class="fv__sub">
+      人を動かし、ビジネスを伸ばす。<br>
+      テクノロジーと人の力で、企業の成長を加速させる戦略パートナー。
+    </p>
+    <div class="fv__btns">
+      <a href="#service" class="btn-primary">サービスを見る →</a>
+      <a href="#contact" class="btn-secondary">無料相談する</a>
+    </div>
+  </div>
+
+  <div class="fv__scroll">SCROLL</div>
+</section>
+
+<!-- 実績数字 -->
+<div class="stats">
+  <div class="stats__inner">
+    <div class="stat__item">
+      <div class="stat__num" data-count="200">0</div>
+      <div class="stat__label">支援企業数 200社+</div>
+    </div>
+    <div class="stat__item">
+      <div class="stat__num" data-count="98">0</div>
+      <div class="stat__label">クライアント満足度 98%</div>
+    </div>
+    <div class="stat__item">
+      <div class="stat__num" data-count="5">0</div>
+      <div class="stat__label">設立からの年数 5年</div>
+    </div>
+    <div class="stat__item">
+      <div class="stat__num" data-count="300">0</div>
+      <div class="stat__label">採用成功実績 300名+</div>
+    </div>
+  </div>
+</div>
+
+<!-- コンセプト -->
+<section class="section concept" id="concept">
+  <div class="section__inner">
+    <div class="concept__grid">
+      <div>
+        <div class="section__header fade-up">
+          <div class="section__label">Concept</div>
+          <h2 class="section__ttl">「無限の可能性」<br>を、現実に。</h2>
+        </div>
+        <div class="concept__text fade-up">
+          <p>我々は、すべてのプロダクトやサービスに<strong>無限の可能性がある</strong>と信じています。</p>
+          <p>潜在顧客の顕在化を促し、営業活動の成果を最大化することで、<strong>安定した事業成長</strong>に貢献します。</p>
+          <p>テクノロジーと人の力を融合させた<strong>新時代の営業・採用支援</strong>で、ビジネスの未来を切り拓くパートナーとして共に歩みます。</p>
+        </div>
+      </div>
+      <div class="concept__visual fade-up">
+        <div class="concept__box concept__box--1">
+          <div class="concept__box-label">MISSION</div>
+          <div class="concept__box-val">可能性を解放する</div>
+        </div>
+        <div class="concept__box concept__box--3">
+          <div class="concept__box-label">CORE VALUE</div>
+          <div class="concept__box-val">No Limit</div>
+        </div>
+        <div class="concept__box concept__box--2">
+          <div class="concept__box-label">VISION</div>
+          <div class="concept__box-val">成長を加速させる</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- サービス -->
+<section class="section services" id="service">
+  <div class="section__inner">
+    <div class="section__header fade-up">
+      <div class="section__label">Service</div>
+      <h2 class="section__ttl">事業内容</h2>
+    </div>
+    <div class="services__grid">
+      <div class="service__card">
+        <div class="service__card-num">01</div>
+        <div class="service__card-icon">📈</div>
+        <h3 class="service__card-ttl">営業支援事業</h3>
+        <p class="service__card-detail">
+          インサイドセールスの代行から戦略コンサルティング、展示会支援まで。データドリブンなアプローチで営業効率を最大化し、クライアントの売上成長を実現します。
+        </p>
+        <div class="service__card-tags">
+          <span class="tag">インサイドセールス代行</span>
+          <span class="tag">営業戦略コンサル</span>
+          <span class="tag">展示会支援</span>
+        </div>
+        <a href="#" class="service__card-link">詳細を見る →</a>
+      </div>
+      <div class="service__card">
+        <div class="service__card-num">02</div>
+        <div class="service__card-icon">🎯</div>
+        <h3 class="service__card-ttl">採用支援事業</h3>
+        <p class="service__card-detail">
+          採用コンサルティングから面接代行、求人代行まで。独自のネットワークとテクノロジーを活用し、企業に最適な人材をスピーディにマッチングします。
+        </p>
+        <div class="service__card-tags">
+          <span class="tag">採用コンサルティング</span>
+          <span class="tag">面接代行</span>
+          <span class="tag">求人代行</span>
+        </div>
+        <a href="#" class="service__card-link">詳細を見る →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- なぜNOLIMITか -->
+<section class="why section" id="why">
+  <div class="section__inner">
+    <div class="section__header fade-up">
+      <div class="section__label">Why NoLimit</div>
+      <h2 class="section__ttl">選ばれる理由</h2>
+    </div>
+    <div class="why__grid">
+      <div class="why__item">
+        <div class="why__item-num">01</div>
+        <h3 class="why__item-ttl">圧倒的な実行力</h3>
+        <p class="why__item-detail">戦略立案だけでなく、現場での実行まで一貫してサポート。成果にこだわる姿勢で、確実に結果を出します。</p>
+      </div>
+      <div class="why__item">
+        <div class="why__item-num">02</div>
+        <h3 class="why__item-ttl">データドリブンな戦略</h3>
+        <p class="why__item-detail">最新のテクノロジーとデータ分析を活用。感覚ではなく、数字に基づいた戦略で成果を最大化します。</p>
+      </div>
+      <div class="why__item">
+        <div class="why__item-num">03</div>
+        <h3 class="why__item-ttl">業界専門の知見</h3>
+        <p class="why__item-detail">営業・採用領域に特化したプロフェッショナルチームが、業界特有の課題を深く理解して解決します。</p>
+      </div>
+      <div class="why__item">
+        <div class="why__item-num">04</div>
+        <h3 class="why__item-ttl">スピーディな対応</h3>
+        <p class="why__item-detail">変化の速いビジネス環境に対応。素早い意思決定と柔軟な対応で、機会損失を最小限に抑えます。</p>
+      </div>
+      <div class="why__item">
+        <div class="why__item-num">05</div>
+        <h3 class="why__item-ttl">長期的なパートナーシップ</h3>
+        <p class="why__item-detail">単発の支援ではなく、長期的なビジョンを共有して伴走。持続可能な成長を実現するパートナーです。</p>
+      </div>
+      <div class="why__item">
+        <div class="why__item-num">06</div>
+        <h3 class="why__item-ttl">透明性の高い運営</h3>
+        <p class="why__item-detail">進捗・数値・課題をリアルタイムで共有。常にクライアントと同じ視点で課題に向き合います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- リクルート -->
+<section class="recruit" id="recruit">
+  <div class="recruit__inner">
+    <div class="recruit__content">
+      <div class="section__header fade-up">
+        <div class="section__label">Recruit</div>
+        <h2 class="section__ttl">共に、限界を<br>超えていく。</h2>
+      </div>
+      <p class="recruit__detail fade-up">
+        革新と成長を追求する姿勢を持ち、実践的なスキルと情熱でチームに貢献できる仲間を求めています。あなたの可能性に、限界はありません。
+      </p>
+      <div class="recruit__positions fade-up">
+        <a href="#" class="position__item">
+          <span class="position__name">営業コンサルタント</span>
+          <span class="position__type">正社員</span>
+        </a>
+        <a href="#" class="position__item">
+          <span class="position__name">採用コンサルタント</span>
+          <span class="position__type">正社員</span>
+        </a>
+        <a href="#" class="position__item">
+          <span class="position__name">インサイドセールス</span>
+          <span class="position__type">正社員 / 業務委託</span>
+        </a>
+      </div>
+    </div>
+    <div class="recruit__visual fade-up">
+      <div class="recruit__card">
+        <div class="recruit__card-header">
+          <div class="recruit__avatar">👤</div>
+          <div>
+            <div class="recruit__card-name">田中 太郎</div>
+            <div class="recruit__card-role">営業コンサルタント / 入社3年目</div>
+          </div>
+        </div>
+        <p class="recruit__card-quote">
+          「前職では感じられなかった『自分の裁量で動ける感覚』がここにはあります。チームで本気で向き合える仕事に、毎日やりがいを感じています。」
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ニュース -->
+<section class="news section" id="news">
+  <div class="section__inner">
+    <div class="section__header fade-up">
+      <div class="section__label">News</div>
+      <h2 class="section__ttl">お知らせ</h2>
+    </div>
+    <ul class="news__list fade-up">
+      <li class="news__item">
+        <a href="#" class="news__link">
+          <span class="news__date">2025.01.15</span>
+          <span class="news__cate">プレスリリース</span>
+          <span class="news__title">株式会社NoLimitが累計200社の支援実績を達成</span>
+          <span class="news__arrow">→</span>
+        </a>
+      </li>
+      <li class="news__item">
+        <a href="#" class="news__link">
+          <span class="news__date">2024.12.01</span>
+          <span class="news__cate">お知らせ</span>
+          <span class="news__title">新サービス「AIセールスオートメーション」の提供を開始</span>
+          <span class="news__arrow">→</span>
+        </a>
+      </li>
+      <li class="news__item">
+        <a href="#" class="news__link">
+          <span class="news__date">2024.11.10</span>
+          <span class="news__cate">メディア掲載</span>
+          <span class="news__title">Forbes JAPAN「注目のスタートアップ30社」に選出</span>
+          <span class="news__arrow">→</span>
+        </a>
+      </li>
+      <li class="news__item">
+        <a href="#" class="news__link">
+          <span class="news__date">2024.10.05</span>
+          <span class="news__cate">採用情報</span>
+          <span class="news__title">2025年度 新卒・中途採用エントリー受付開始</span>
+          <span class="news__arrow">→</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- CTAバナー -->
+<section class="cta-banner" id="contact">
+  <p class="cta-banner__label">Contact</p>
+  <h2 class="cta-banner__ttl fade-up">まずは、お気軽に<br>ご相談ください。</h2>
+  <p class="cta-banner__detail fade-up">お問い合わせいただいた翌営業日以内にご連絡いたします。</p>
+  <div class="fv__btns" style="justify-content: center;" class="fade-up">
+    <a href="#" class="btn-primary">お問い合わせフォームへ →</a>
+    <a href="#" class="btn-secondary">資料ダウンロード</a>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <div class="footer__logo">No<span>Limit</span></div>
+      <p class="footer__desc">人を動かし、ビジネスを伸ばす。<br>営業・採用のプロフェッショナル集団として、企業の成長を加速させます。</p>
+    </div>
+    <div>
+      <div class="footer__col-ttl">Service</div>
+      <div class="footer__links">
+        <a href="#" class="footer__link">営業支援事業</a>
+        <a href="#" class="footer__link">採用支援事業</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__col-ttl">Company</div>
+      <div class="footer__links">
+        <a href="#" class="footer__link">会社概要</a>
+        <a href="#" class="footer__link">採用情報</a>
+        <a href="#" class="footer__link">ニュース</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__col-ttl">Legal</div>
+      <div class="footer__links">
+        <a href="#" class="footer__link">プライバシーポリシー</a>
+        <a href="#" class="footer__link">お問い合わせ</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p class="footer__copy">© 2025 No Limit Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// カーソル
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX - 6 + 'px';
+  cursor.style.top = mouseY - 6 + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX - 20 + 'px';
+  cursorRing.style.top = ringY - 20 + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    cursorRing.style.transform = 'scale(1.5)';
+    cursorRing.style.borderColor = 'rgba(0,255,209,0.6)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    cursorRing.style.transform = 'scale(1)';
+    cursorRing.style.borderColor = 'rgba(0,255,209,0.4)';
+  });
+});
+
+// スクロールアニメーション
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, i * 100);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up, .stat__item, .service__card, .why__item').forEach(el => {
+  observer.observe(el);
+});
+
+// カウントアップ
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.getAttribute('data-count'));
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          el.textContent = target + (target >= 100 ? '+' : '%');
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(current);
+        }
+      }, 16);
+      countObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat__num').forEach(el => countObserver.observe(el));
+
+// ハンバーガーメニュー
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuClose = document.getElementById('menuClose');
+
+hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+}
+
+// ヘッダースクロール
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('.header');
+  if (window.scrollY > 50) {
+    header.style.background = 'rgba(8,12,16,0.95)';
+  } else {
+    header.style.background = 'rgba(8,12,16,0.7)';
+  }
+});
+
+// スムーススクロール
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
